@@ -1,0 +1,89 @@
+// Remote screen for testing rfw (Remote Flutter Widgets).
+//
+// This file is NOT bundled into the APK. The app downloads it at runtime.
+// Edit it, save, then tap the refresh icon in the app - no rebuild needed.
+//
+// Values the app provides:  data.userName, data.counter
+// Events the app handles:   "increment", "show_message" { message: "..." }
+
+import core.widgets;
+import core.material;
+
+widget root = ListView(
+  padding: [16.0],
+  children: [
+    HeaderCard(),
+    SizedBox(height: 12.0),
+    CounterCard(),
+    SizedBox(height: 12.0),
+    Card(
+      child: Column(
+        children: [
+          ListTile(
+            leading: Icon(icon: 0xe5f9, fontFamily: "MaterialIcons", color: 0xFFFFA000),
+            title: Text(text: "Tap me"),
+            subtitle: Text(text: "Sends an event to the app, which shows a SnackBar"),
+            onTap: event "show_message" { message: "Hello from the remote screen!" },
+          ),
+          Divider(height: 1.0),
+          ListTile(
+            leading: Icon(icon: 0xe33d, fontFamily: "MaterialIcons", color: 0xFF1E88E5),
+            title: Text(text: "Change me"),
+            subtitle: Text(text: "Edited"),
+          ),
+                    Divider(height: 1.0),
+          ListTile(
+                      leading: Icon(icon: 0xe33d, fontFamily: "MaterialIcons", color: 0xFF1E88E5),
+                      title: Text(text: "Change me"),
+                      subtitle: Text(text: "Edited"),
+                    ),
+        ],
+      ),
+    ),
+  ],
+);
+
+widget HeaderCard = Container(
+  padding: [20.0],
+  decoration: {
+    type: "box",
+    color: 0xFF3949AB,
+    borderRadius: [{ x: 16.0 }],
+  },
+  child: Column(
+    crossAxisAlignment: "start",
+    children: [
+      Icon(icon: 0xe172, fontFamily: "MaterialIcons", color: 0xFFFFFFFF, size: 32.0),
+      SizedBox(height: 12.0),
+      Text(
+        text: ["Hi, ", data.userName, "!"],
+        style: { fontSize: 22.0, fontWeight: "bold", color: 0xFFFFFFFF },
+      ),
+      SizedBox(height: 4.0),
+      Text(
+        text: "This screen just changed",
+        style: { fontSize: 14.0, color: 0xCCFFFFFF },
+      ),
+    ],
+  ),
+);
+
+widget CounterCard = Card(
+  child: Padding(
+    padding: [16.0],
+    child: Row(
+      children: [
+        Expanded(
+          child: Text(
+            text: ["Button pressed ", data.counter, " times"],
+            style: { fontSize: 16.0 },
+          ),
+        ),
+        ElevatedButton(
+          onPressed: event "increment" { },
+          child: Text(text: "tap here"),
+        ),
+      ],
+    ),
+  ),
+);
